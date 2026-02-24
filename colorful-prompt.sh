@@ -1,6 +1,6 @@
 parse_git_branch() {
     branch=$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/\1/")
-    n_modified=$(git diff 2> /dev/null --name-only | wc -l)
+    n_modified=$(git diff 2> /dev/null --name-only | wc -l | xargs)
     prefix='~'
 
     if [ -z $branch ]; then
